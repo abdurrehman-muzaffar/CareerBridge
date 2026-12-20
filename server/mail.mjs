@@ -34,6 +34,19 @@ export async function exchangeToken(
   return tokens;
 }
 
+// A normal access token expires hourly. A time-limited *refresh* grant
+// requires a human to reconnect, even when the app refreshes it regularly.
+export function checkProductionGrant(...responses) {
+  for (const grant of responses) {
+    if (grant.scope !== gmailScope)
+      throw Error("Gmail send-only scope required.");
+    if (grant.refresh_token_expires_in != null)
+      throw Error(
+        "Gmail returned a time-limited refresh grant. Keep the existing sender and check the Google OAuth audience.",
+      );
+  }
+}
+
 export async function sendCode(
   { email, code, purpose },
   env = process.env,

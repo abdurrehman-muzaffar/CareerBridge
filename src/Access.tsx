@@ -199,6 +199,13 @@ export function Access({ role, close, success }: any) {
             />
           </label>
         )}
+        {!reset && !mail && (
+          <small>
+            <a href="/privacy.html" target="_blank" rel="noopener noreferrer">
+              Privacy policy
+            </a>
+          </small>
+        )}
         {!reset && !mail && options.google && (
           <>
             <div ref={google} />

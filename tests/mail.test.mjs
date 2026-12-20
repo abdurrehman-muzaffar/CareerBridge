@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mailMode, sendCode, gmailScope } from "../server/mail.mjs";
+import {
+  mailMode,
+  sendCode,
+  gmailScope,
+  checkProductionGrant,
+} from "../server/mail.mjs";
 const env = {
   GMAIL_CLIENT_ID: "client",
   GMAIL_CLIENT_SECRET: "secret",
@@ -61,5 +66,17 @@ test("Invalid grant, recipient injection and Gmail rejection fail closed", async
         : new Response("", { status: 403 }),
     ),
     /did not confirm/,
+  );
+});
+
+test("production Gmail setup checks refresh lifetime on grant and refresh", () => {
+  const normal = { scope: gmailScope, expires_in: 3599 };
+  const testing = { ...normal, refresh_token_expires_in: 604800 };
+  assert.doesNotThrow(() => checkProductionGrant(normal, normal));
+  assert.throws(() => checkProductionGrant(testing, normal), /time-limited/);
+  assert.throws(() => checkProductionGrant(normal, testing), /time-limited/);
+  assert.throws(
+    () => checkProductionGrant(normal, { scope: gmailScope + " profile" }),
+    /send-only/,
   );
 });

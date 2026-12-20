@@ -488,6 +488,19 @@ function App() {
           )}
         </>
       )}
+      {!session && (
+        <div
+          style={{
+            textAlign: "center",
+            padding: "26px 16px 70px",
+            fontSize: 14,
+          }}
+        >
+          <a href="/privacy.html" target="_blank" rel="noopener noreferrer">
+            Privacy policy
+          </a>
+        </div>
+      )}
       <Help />
       {notice && (
         <div role="status" className="toast">

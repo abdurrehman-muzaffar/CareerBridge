@@ -3,7 +3,11 @@ import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 import { OAuth2Client } from "google-auth-library";
-import { exchangeToken, gmailScope } from "../server/mail.mjs";
+import {
+  exchangeToken,
+  gmailScope,
+  checkProductionGrant,
+} from "../server/mail.mjs";
 const { GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET } = process.env;
 if (!GMAIL_CLIENT_ID || !GMAIL_CLIENT_SECRET)
   throw Error("Set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env first");
@@ -93,10 +97,12 @@ const server = createServer(async (req, res) => {
       throw Error("Gmail offline permission was unavailable.");
     if (token.scope !== gmailScope)
       throw Error("Gmail send-only scope required.");
-    await exchangeToken({
+    const refreshed = await exchangeToken({
       grant_type: "refresh_token",
       refresh_token: token.refresh_token,
     });
+    if (process.argv.includes("--production"))
+      checkProductionGrant(token, refreshed);
     const saved = readFileSync(".env", "utf8")
       .replace(/^GMAIL_REFRESH_TOKEN=.*$/gm, "")
       .trimEnd();
