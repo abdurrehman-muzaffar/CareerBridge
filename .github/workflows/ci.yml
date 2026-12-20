@@ -25,3 +25,34 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: node scripts/ci.mjs
       - run: npm run build
+  production:
+    name: Direct production release
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CAREERBRIDGE_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: careerbridge-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned deployment client outside the application
+        run: npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund --ignore-scripts vercel@69.4.0
+      - name: Deploy the tested revision using Vercel production secrets
+        env:
+          VERCEL_ORG_ID: team_XEf9Ewk8X42EB8fbKtxJQUib
+          VERCEL_PROJECT_ID: prj_s1NyxN0uagfKFEnCcMgZUuiGOuwb
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          test -n "$VERCEL_TOKEN" || { echo "::error::Missing VERCEL_TOKEN in repository secrets"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/release"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          "$RUNNER_TEMP/cli/node_modules/.bin/vercel" deploy --prod --yes --token "$VERCEL_TOKEN" --meta sourceCommit="$GITHUB_SHA"
+      - name: Check public service
+        run: node scripts/check-production.mjs

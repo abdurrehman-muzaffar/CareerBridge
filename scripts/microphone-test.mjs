@@ -13,8 +13,18 @@ const data = await fetch(url + "/api/voice/speak", {
   }),
 });
 assert.ok(data.ok);
-const input = new Float32Array(await data.arrayBuffer(), 44);
-const output = Buffer.alloc(44 + input.length * 4 + 48000 * 2 * 7);
+// Hosted voices emit PCM16 at 24 or 22.05 kHz, desktop voices emit float32.
+const raw = Buffer.from(await data.arrayBuffer());
+assert.equal(raw.toString("ascii", 0, 4), "RIFF");
+assert.equal(raw.readUInt16LE(22), 1);
+const rate = raw.readUInt32LE(24);
+const offset = raw.indexOf("data", 36) + 8;
+assert.ok(offset >= 44 && rate > 0);
+const bits = raw.readUInt16LE(34);
+assert.ok(bits === 16 || bits === 32);
+const count = (raw.length - offset) / (bits / 8);
+const samples = Math.floor((count * 48000) / rate);
+const output = Buffer.alloc(44 + samples * 2 + 48000 * 2 * 7);
 output.write("RIFF");
 output.writeUInt32LE(output.length - 8, 4);
 output.write("WAVEfmt ", 8);
@@ -27,11 +37,14 @@ output.writeUInt16LE(2, 32);
 output.writeUInt16LE(16, 34);
 output.write("data", 36);
 output.writeUInt32LE(output.length - 44, 40);
-for (let i = 0; i < input.length * 2; i++)
-  output.writeInt16LE(
-    Math.min(32767, Math.max(-32767, input[i >> 1] * 32767)),
-    44 + i * 2,
-  );
+for (let i = 0; i < samples; i++) {
+  const j = Math.floor((i * rate) / 48000);
+  const v =
+    bits === 32
+      ? raw.readFloatLE(offset + j * 4) * 32767
+      : raw.readInt16LE(offset + j * 2);
+  output.writeInt16LE(Math.min(32767, Math.max(-32767, v)), 44 + i * 2);
+}
 await mkdir("data", { recursive: true });
 const file = path.resolve("data", "voice-test-" + process.pid + ".wav");
 await writeFile(file, output);

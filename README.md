@@ -4,6 +4,10 @@ CareerBridge connects job discovery, CV writing, spoken interview practice and r
 
 ## Hosted edition
 
+[Open CareerBridge](https://careerbridge-amu.vercel.app) · [Automated checks](https://github.com/abdurrehman-muzaffar/CareerBridge/actions)
+
+Use Chrome or Edge over HTTPS for voice practice. Allow microphone access when prompted. The camera is optional. Choose a role or a job listing, start an interview and pause after each answer to review the transcript. You can switch to typing if transcription is unavailable.
+
 Read [Production operations](docs/DEPLOY.md) for the deployment, configuration, free usage limits, tests and rollback procedure. The hosted release uses browser speech or Gemini with a server speech fallback, Groq transcription and automatic coaching fallback. Use a trusted device. The job and CV excerpts you provide may be sent to AI providers. Camera processing stays in the browser.
 
 ## Start the desktop app
