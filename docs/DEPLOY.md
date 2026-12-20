@@ -1,0 +1,25 @@
+# Production operations
+
+Use a personal, noncommercial Vercel Hobby project with a Supabase Free database. Never enable paid usage to avoid a quota. Providers may pause or limit a free service. Free hosting has no uptime guarantee.
+
+## First deployment
+
+1. Use a dedicated Supabase project. Apply the SQL files in supabase/migrations once, in order. Keep the careerbridge schema outside Data API exposed schemas. All application tables have row security and no client grants. The public RPC accepts only named operations. Its private dispatcher requires a high-entropy server token.
+2. Generate a random 32-byte hex string with a password manager. Store it in CAREERBRIDGE_DB_TOKEN. Insert only its lowercase SHA-256 hex digest into careerbridge.access_key(fingerprint) as the database administrator. Hash the UTF-8 text exactly, without a trailing newline. Never put the token in the SQL editor. For rotation, add the new digest first, change the Vercel secret, redeploy, verify the new release and remove the old digest.
+3. Link the private GitHub repository to Vercel. Use Node 24, Vite and the main branch. Production variables are SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, CAREERBRIDGE_DB_TOKEN, GOOGLE_CLIENT_ID, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, GEMINI_API_KEY, GEMINI_MODEL and GROQ_API_KEY. Use Vercel production secrets. Never prefix credentials with VITE_. Do not grant development or untrusted preview deployments access to production. For staging, configure independent credentials and migrate a separate database.
+4. Add the exact HTTPS production origin without a path to the Google sign-in web client. The Gmail send-only client is separate. A Google OAuth project in external testing can expire the sender grant after seven days. Use the local connection helper to renew it and update the Vercel production secret before redeployment. Anyone receiving a verification code sees the Gmail sender address.
+5. Keep the local test inbox disabled. The Supabase adapter disables it automatically. The private preview database is never uploaded. Production starts empty. Treat CVs, transcripts, account records, server logs and backups as private. Use restricted admin access and a retention and deletion process before any wider rollout.
+
+## Release checks
+
+GitHub Actions checks main and pull requests. Vercel runs its own isolated test gate before it builds the frontend, then prepares the initial public job index. The test runner removes production credentials and uses memory-only SQLite. Vercel deploys from the linked repository on push. Verify the actual link in Vercel project settings. A manual file deployment does not create that link. If the connection is unavailable, import the repository once GitHub is linked to the correct Vercel account.
+
+Test /api/health, /api/jobs, /api/access and /api/voice. Check signup with an authorized test mailbox. Confirm role separation and application visibility with separate profiles. Test microphone, camera framing, voice playback, transcriptions and PDF/Word round trips. Inspect logs for error codes without recording CV text, transcripts, passwords, codes or secrets. Revert a faulty commit or promote a previously verified deployment. Database changes are independent. Use additive migrations and test backward compatibility before promotion.
+
+## How the hosted version works
+
+The static UI uses a same-origin Node function in Mumbai. Vercel has no persistent writable application filesystem. PostgreSQL stores accounts, session and verification digests, workspace JSON, applications, invitations, private notes, hiring history, read receipts and quota counters. The app checks the authenticated role and ownership on the server. The database handles uniqueness, single-use verification, optimistic revisions and meeting conflict serialization. The server token is privileged and must stay private. The mailbox has per-IP and daily limits across instances. AI endpoints have per-IP limits. Limits protect capacity but cannot guarantee third-party availability.
+
+Device speech is preferred where available. Other interviewer voices use Gemini TTS and an eSpeak fallback. Groq Whisper Turbo transcribes audio with Whisper large as backup. A transcription outage leaves transcript editing and typed practice available. Hosted retrieval uses term overlap, role-specific scenarios and answer criteria. Gemini and Groq provide generative coaching. The server falls back to retrieved guidance if needed. The large offline Kokoro, Whisper, MiniLM and Qwen weights are available in the separate desktop installation only. AI providers may process job and CV excerpts, audio and transcripts. Camera images stay in the browser.
+
+The first index comes from public sources at build time. Active requests refresh job feeds in the background with per-source intervals. The cache is per running instance. Data can differ across instances, and provider downtime can temporarily omit jobs. Entries over 24 hours old are excluded. No paid scheduler is required. Keep uploads below 4 MB on Vercel to leave room for the platform request limit.

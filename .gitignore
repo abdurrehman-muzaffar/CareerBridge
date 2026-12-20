@@ -11,3 +11,4 @@ models/
 *.sqlite*
 *.pem
 *.key
+server/boards.json.gz

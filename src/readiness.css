@@ -1,0 +1,179 @@
+.ats {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.ats .atsHead,
+.ats .checkItem > div,
+.atsBars summary,
+.atsHead span,
+.atsBars summary span,
+.ats .checkItem span,
+.parseBox h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.atsHead,
+.checkItem > div,
+.atsBars summary {
+  justify-content: space-between;
+}
+.ats .atsHead span,
+.atsNext small {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #a53712;
+}
+.atsHead button {
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 10px;
+}
+.ats .atsNumber {
+  color: #69778a;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+}
+.atsNumber strong {
+  font-size: 46px;
+  letter-spacing: -2px;
+  color: var(--ink);
+}
+.ats p,
+.ats .checkItem,
+.ats .compareScore {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.ats .compareScore {
+  color: #14624a;
+}
+.atsBars details {
+  padding: 9px 0;
+}
+.atsBars summary {
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+.atsBars details[open] summary svg {
+  transform: rotate(90deg);
+}
+.atsBars summary i {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 5px;
+  background: #ebeff4;
+}
+.atsBars summary i i {
+  background: #287a74;
+}
+.atsBars details:last-child:nth-child(5) summary i i {
+  background: var(--accent);
+}
+.ats .checkItem {
+  margin: 12px 0 0 4px;
+  padding-left: 12px;
+  border-left: 2px solid #e9edf2;
+}
+.ats .checkItem b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ats .checkItem span {
+  color: #14624a;
+}
+.atsNext,
+.parseBox {
+  border-radius: 14px;
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+  padding: 16px;
+  background: #fff6ee;
+}
+.atsNext p {
+  color: #352c26;
+}
+.atsSkills {
+  display: grid;
+  gap: 12px;
+  padding: 10px 0;
+}
+.atsSkills h3,
+.parseBox h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+.atsSkills span {
+  display: inline-block;
+  background: #e1f5ea;
+  color: #13634b;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  margin: 3px 5px 2px 0;
+}
+.atsSkills > div:nth-child(2) span {
+  background: #e8f0ff;
+  color: #27568b;
+}
+.atsSkills > div:nth-child(3) span {
+  background: #fff0e2;
+  color: #953e17;
+}
+.parseBox {
+  background: #f2f6fa;
+  grid-template-columns: minmax(0, 1fr);
+}
+.parseBox > div {
+  width: 100%;
+}
+.parseBox details {
+  padding: 8px 0 0;
+  font-size: 14px;
+}
+.parseBox summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.parseBox pre {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.6 monospace;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+.editor [id^="cv-"] {
+  scroll-margin: 110px;
+}
+@media (max-width: 540px) {
+  .atsOverview {
+    flex-wrap: wrap;
+  }
+  .atsOverview .push {
+    margin: 0;
+  }
+  .atsOverview .ring {
+    width: 62px;
+    height: 62px;
+  }
+  .atsOverview .ring strong {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+  }
+}

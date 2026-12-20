@@ -1,0 +1,336 @@
+.sourceBar {
+  flex-wrap: wrap;
+  gap: 10px 21px;
+  padding: 12px 0 0;
+  border-top: 1px solid #dae2ed;
+}
+.sourceBar label {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+}
+.sourceBar a,
+.road4 a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+  color: #2556a1;
+  gap: 5px;
+}
+.sourceBar a:hover,
+.road4 a:hover {
+  text-decoration: underline;
+}
+.sourceBar a svg {
+  width: 15px;
+}
+.sourceBar select {
+  min-height: 39px;
+  width: auto;
+  max-width: 190px;
+  font-size: 14px;
+}
+.format4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.format4 select {
+  width: 100%;
+}
+.preview .paper {
+  min-height: 0;
+  flex: none;
+  width: 100%;
+  line-height: 1.38;
+  color: #17263d;
+}
+.preview .paper h3 {
+  font-size: 1.2em;
+}
+.preview .paper p {
+  font-size: inherit;
+  line-height: 1.4;
+}
+#format4 {
+  scroll-margin-top: 16px;
+}
+.road4 {
+  background: linear-gradient(145deg, #eef4ff, #f5fafc 60%);
+  border-radius: 16px;
+  border: 1px solid #dae5f6;
+  padding: 20px;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.road4 .row:first-child {
+  color: #234d95;
+}
+.road4 p,
+.road4 .check,
+.road4 a {
+  font-size: 14px;
+}
+.road4 label,
+.road4 select,
+.road4 input,
+.format4 label,
+.preview,
+.panel,
+.roomGrid > * {
+  min-width: 0;
+}
+.road4 progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #13736a;
+  display: block;
+  margin-top: 7px;
+}
+.road4 .task4 {
+  border-radius: 12px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #dae4ee;
+}
+.road4 .task4:has(:checked) {
+  border-color: #addcd3;
+  background: #f0fffa;
+}
+.task4 p,
+.task4 a {
+  margin: 5px 0 0 25px;
+}
+.task4 input {
+  accent-color: #13736a;
+}
+.roleQuote {
+  font-size: 14px;
+  color: #314e71;
+  padding-left: 13px;
+  border-left: 3px solid #7c9bd1;
+}
+.trail {
+  font-size: 14px;
+}
+.trail summary,
+.thinkGuide summary {
+  cursor: pointer;
+  color: #2b528c;
+  font-weight: 650;
+}
+.trail ol {
+  border-left: 2px solid #d8e3f4;
+  list-style: none;
+  padding-left: 18px;
+  margin: 16px 8px 0;
+}
+.trail li {
+  position: relative;
+  padding-bottom: 12px;
+}
+.trail li:before {
+  position: absolute;
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 3px solid #fff;
+  background: #7893b9;
+  left: -26px;
+  top: 2px;
+  border-radius: 50%;
+}
+.trail li:first-child:before {
+  background: #17977e;
+}
+.trail small,
+.aiNote small {
+  display: block;
+  line-height: 1.55;
+}
+.aiNote {
+  padding: 8px 0 0;
+}
+.aiNote button.link {
+  font-size: 13px;
+  padding: 4px 0;
+  min-height: 30px;
+}
+.thinkGuide {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.thinkGuide p {
+  margin-top: 9px;
+}
+.liveBadge {
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #097567;
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+.practice .steps {
+  margin: 16px 0;
+}
+.practice .question {
+  border: 1px solid #d6e2f0;
+  box-shadow: 0 7px 26px #22477408;
+}
+.practice .roomStatus {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #edf5ff;
+  color: #204b88;
+  font-weight: 650;
+}
+.roomGrid .selfView {
+  color: #eef6ff;
+  background: linear-gradient(122deg, #193350, #101f36);
+  border: 0;
+  gap: 18px;
+}
+.roomGrid .selfView video {
+  width: 51%;
+  border: 1px solid #526378;
+  background: #081328;
+}
+.roomGrid .selfView small {
+  color: #c1cee0;
+}
+.roomGrid .selfView button {
+  color: #8cede3;
+}
+.withVideo .onair {
+  min-height: 255px;
+  height: clamp(260px, 35vh, 350px);
+}
+.retry4 {
+  padding: 15px;
+  margin: 14px 0;
+  background: #f4f8ff;
+  border-radius: 14px;
+}
+@media (max-width: 1080px) {
+  .preview > .row,
+  .editor .buttons,
+  .practice .buttons,
+  .road4 .buttons {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .roomGrid .selfView {
+    padding: 10px 15px;
+    gap: 12px;
+  }
+  .roomGrid .selfView video {
+    width: min(40%, 175px);
+    max-height: 128px;
+  }
+  .roomGrid .selfView small {
+    display: none;
+  }
+  .roomGrid .selfView > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+  }
+  .roomGrid.withVideo .onair {
+    min-height: 200px;
+    height: 215px;
+  }
+  .roomGrid > div:first-child {
+    gap: 8px;
+  }
+  .roomGrid > div:first-child details {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .sourceBar {
+    justify-content: flex-start;
+    column-gap: 16px !important;
+  }
+  .sourceBar a {
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .sourceBar label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sourceBar select {
+    flex: 1;
+    max-width: none;
+  }
+  .road4 {
+    padding: 12px;
+  }
+  .road4 .task4 {
+    padding: 12px;
+  }
+  .road4 form {
+    flex-wrap: wrap;
+  }
+  .road4 form input {
+    flex: 1;
+    min-width: 110px;
+  }
+  .road4 label,
+  .road4 select,
+  .format4 select {
+    font-size: 14px;
+  }
+  .practice .question h2 {
+    font-size: 19px;
+  }
+  .practice > .row:first-child {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .practice > .row:first-child h2 {
+    font-size: 21px;
+  }
+  .practice > .row:first-child p {
+    font-size: 13px;
+  }
+  .roomGrid .selfView {
+    font-size: 13px;
+  }
+  .roomGrid .selfView button.link {
+    min-height: 36px;
+  }
+  .preview .paper {
+    aspect-ratio: auto !important;
+  }
+}
+
+.aiInfo4 {
+  font-size: 14px;
+  color: #425269;
+  padding: 0 10px;
+}
+.aiInfo4 summary {
+  cursor: pointer;
+}
+.preview .paper h2 {
+  line-height: 1.22;
+}
+.road4 svg {
+  flex-shrink: 0;
+}
+.preview > .row,
+.practice .buttons,
+.workspace .buttons {
+  flex-wrap: wrap;
+}
