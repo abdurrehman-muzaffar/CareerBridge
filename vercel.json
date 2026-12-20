@@ -8,7 +8,7 @@
   "functions": {
     "api/index.mjs": {
       "maxDuration": 120,
-      "includeFiles": "{server/boards.json.gz,server/extract.mjs,node_modules/@fontsource/*/files/*latin-*.woff,node_modules/pdfkit/js/data/**,node_modules/mammoth/**,node_modules/pdfjs-dist/legacy/build/*.mjs,node_modules/mespeak/src/**,node_modules/mespeak/voices/en/en-us.json}",
+      "includeFiles": "{server/boards.json.gz,server/extract.mjs,node_modules/@fontsource/*/files/*latin-*.woff,node_modules/pdfkit/js/data/**,node_modules/pdfjs-dist/legacy/build/*.mjs,node_modules/mespeak/**}",
       "excludeFiles": "{server/offline/**,node_modules/@mediapipe/**,tests/**,docs/**,dist/**}"
     }
   },
