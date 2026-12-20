@@ -1,0 +1,13 @@
+node_modules
+data/
+dist/
+models/
+.env*
+*.log
+.DS_Store
+!.env.example
+
+.vercel
+*.sqlite*
+*.pem
+*.key
